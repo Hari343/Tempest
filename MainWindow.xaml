@@ -1,0 +1,344 @@
+<Window x:Class="Tempest.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tempest - Penetration Testing Console"
+        Width="1600" Height="950" MinWidth="1150" MinHeight="720"
+        WindowStartupLocation="CenterScreen" Background="#171923"
+        WindowStyle="None" AllowsTransparency="True"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown" Loaded="Window_Loaded">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="#222638"/>
+        <SolidColorBrush x:Key="InputBrush" Color="#2C3044"/>
+        <SolidColorBrush x:Key="BorderBrushDark" Color="#41465E"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#AAB3C9"/>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F3F5FF"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDark}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#1679D3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="17,9"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.83"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#DCE2F1"/>
+            <Setter Property="Margin" Value="0,0,22,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="9"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="ItemBorder" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#303951"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#214B79"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PanelTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+        <Style x:Key="ValueText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#222638"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="#222638"/>
+            <Setter Property="AlternatingRowBackground" Value="#292E43"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="ColumnHeaderHeight" Value="34"/>
+            <Setter Property="RowHeight" Value="32"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#41465E"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#343B52"/>
+            <Setter Property="Foreground" Value="#F3F5FF"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#171923" CornerRadius="12" BorderBrush="#424960" BorderThickness="1">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="38"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title bar -->
+            <DockPanel Grid.Row="0" LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="Exit" Click="CloseButton_Click"
+                        Background="#9B3341" MinWidth="74" Margin="8,0,0,8"/>
+                <TextBlock Text="TEMPEST" FontSize="26" FontWeight="Bold" VerticalAlignment="Center"/>
+            </DockPanel>
+
+            <!-- Scan settings -->
+            <Border Grid.Row="1" Background="{StaticResource PanelBrush}" CornerRadius="9" Padding="15" Margin="0,8,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1.3*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <TextBlock Text="Target IP addresses / range" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="txtIpAddresses" Text="{Binding TargetIpAddresses, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Text="Metasploit URL" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="txtMetasploitUrl" Text="{Binding MetasploitUrl, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="This Machine's IP" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="txtHackerIp" Text="{Binding ThisMachineIp, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Actions -->
+            <Grid Grid.Row="2" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox x:Name="chkValVuln" Content="Validate CVEs"/>
+                    <CheckBox x:Name="chkInteractiveCmd" Content="Open Terminal"/>
+                    <CheckBox x:Name="chkStealth" Content="Stealth Mode"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="btnStartScan" Content="Start Scan" Command="{Binding StartScanCommand}" MinWidth="120" Margin="0,0,8,0"/>
+                    <Button Content="Capture Host" Command="{Binding CaptureHostCommand}" MinWidth="120" Background="#455575"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Three-pane analysis workspace -->
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250" MinWidth="190"/>
+                    <ColumnDefinition Width="6"/>
+                    <ColumnDefinition Width="1.05*" MinWidth="290"/>
+                    <ColumnDefinition Width="6"/>
+                    <ColumnDefinition Width="1.2*" MinWidth="340"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Detected hosts -->
+                <Border Grid.Column="0" Background="{StaticResource PanelBrush}" CornerRadius="9" Padding="13">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Detected Hosts" Style="{StaticResource PanelTitle}"/>
+                        <ListBox x:Name="lstDetectedHosts"
+                                 ItemsSource="{Binding Hosts}"
+                                 SelectedItem="{Binding SelectedHost, Mode=TwoWay}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <!-- Vector monitor icon: no external asset required -->
+                                        <Viewbox Width="23" Height="23" Margin="0,0,11,0" VerticalAlignment="Center">
+                                            <Canvas Width="24" Height="24">
+                                                <Path Stroke="#78BBFF" StrokeThickness="1.7" StrokeLineJoin="Round"
+                                                      Data="M3,4 L21,4 L21,17 L3,17 Z M9,21 L15,21 M12,17 L12,21"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding IpAddress}" FontSize="14" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Hostname, TargetNullValue=Unknown host}" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+                <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent" ResizeBehavior="PreviousAndNext"/>
+
+                <!-- Host details -->
+                <Border Grid.Column="2" Background="{StaticResource PanelBrush}" CornerRadius="9" Padding="14">
+                    <Grid DataContext="{Binding SelectedHost}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Host Details" Style="{StaticResource PanelTitle}"/>
+                        <Grid Grid.Row="1" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,14">
+                                <TextBlock Text="IP address" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock Foreground="white" Text="{Binding IpAddress, TargetNullValue=Select a host}" Style="{StaticResource ValueText}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,14">
+                                <TextBlock Text="Hostname" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock Foreground="white" Text="{Binding Hostname, TargetNullValue=—}" Style="{StaticResource ValueText}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="0">
+                                <TextBlock Text="Operating system" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock Foreground="white" Text="{Binding OperatingSystem, TargetNullValue=Unknown}" Style="{StaticResource ValueText}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1">
+                                <TextBlock Text="Uptime" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock Foreground="white" Text="{Binding Uptime, TargetNullValue=Unknown}" Style="{StaticResource ValueText}"/>
+                            </StackPanel>
+                        </Grid>
+                        <Separator Grid.Row="2" Background="#41465E" Margin="0,0,0,10"/>
+                        <Grid Grid.Row="3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Running Services / Open Ports" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Services}" SelectedItem="{Binding SelectedService, Mode=TwoWay}" SelectionMode="Single" SelectionUnit="FullRow" AlternationCount="2">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="70"/>
+                                    <DataGridTextColumn Header="Protocol" Binding="{Binding Protocol}" Width="75"/>
+                                    <DataGridTextColumn Header="Service" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="Version" Binding="{Binding Version}" Width="1.3*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" Background="Transparent" ResizeBehavior="PreviousAndNext"/>
+
+                <!-- Exploits and selection -->
+                <Border Grid.Column="4" Background="{StaticResource PanelBrush}" CornerRadius="9" Padding="14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="2*" MinHeight="120"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="2*" MinHeight="150"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Exploits" Style="{StaticResource PanelTitle}"/>
+                        <ListBox Grid.Row="1" x:Name="lstExploits"
+                                 ItemsSource="{Binding Exploits}"
+                                 SelectedItem="{Binding SelectedExploit, Mode=TwoWay}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap">
+                                            <Run Text="{Binding CveId, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding Rank, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Separator Grid.Row="2" Background="#41465E" Margin="0,12"/>
+                        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                            <StackPanel DataContext="{Binding SelectedExploit}">
+                                <TextBlock Text="Exploit Details" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                                <TextBlock Text="Module" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock Text="{Binding ModulePath, TargetNullValue=Select an exploit}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                <TextBlock Text="CVE" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock Text="{Binding CveId}" Margin="0,0,0,12"/>
+                                <TextBlock Text="Rank" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock Text="{Binding Rank}" Margin="0,0,0,12"/>
+                                <TextBlock Text="Description" Style="{StaticResource FieldLabel}"/>
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                        <!-- Bind to an ICommand in your ViewModel; no new code-behind handler required -->
+                        <Button Grid.Row="4" x:Name="btnExecuteExploit" Content="Execute Selected Exploit"
+                                Background="#9B3341" HorizontalAlignment="Right" Margin="0,12,0,0"
+                                Command="{Binding RunExploitCommand}"
+                                />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Single-line status bar; original control name preserved -->
+            <Border Grid.Row="4" Background="#10141E" CornerRadius="6" BorderBrush="#41465E"
+                    BorderThickness="1" Margin="0,10,0,0" Padding="8,0">
+                <DockPanel VerticalAlignment="Center">
+                    <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Fill="#43D39E" Margin="2,0,10,0"/>
+                    <TextBox x:Name="logText" Text="{Binding StatusMessage}" IsReadOnly="True"
+                             Background="Transparent" BorderThickness="0" Padding="0"
+                             Foreground="#43D39E" FontSize="12"
+                             AcceptsReturn="False" TextWrapping="NoWrap"
+                             HorizontalScrollBarVisibility="Hidden"
+                             VerticalScrollBarVisibility="Disabled"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

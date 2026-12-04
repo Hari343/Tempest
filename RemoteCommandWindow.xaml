@@ -1,0 +1,34 @@
+﻿<Window x:Class="Tempest.RemoteCommandWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Remote Terminal"
+        Height="500"
+        Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#101820">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBox x:Name="TerminalOutput"
+                 Grid.Row="0"
+                 Background="#101820"
+                 Foreground="#00FF66"
+                 FontFamily="Consolas"
+                 FontSize="14"
+                 IsReadOnly="True"
+                 VerticalScrollBarVisibility="Auto"/>
+
+        <TextBox x:Name="CommandInput"
+                 Grid.Row="1"
+                 Background="#202D38"
+                 Foreground="White"
+                 FontFamily="Consolas"
+                 FontSize="14"
+                 Padding="10"
+                 KeyDown="CommandInput_KeyDown"/>
+    </Grid>
+</Window>
